@@ -1,39 +1,28 @@
-[FlapPyBird](https://sourabhv.github.io/FlapPyBird)
-===============
+source code
+https://github.com/sourabhv/FlapPyBird
 
-A Flappy Bird Clone made using [python-pygame][pygame]
+neural network
 
-> If you are in interested in the old one-file code for the game, you can [find it here][one-file-game]
-
-[pygame]: http://www.pygame.org
-[one-file-game]: https://github.com/sourabhv/FlapPyBird/blob/038359dc6122f8d851e816ddb3e7d28229d585e5/flappy.py
+3 input top pipe,bottom pipe, bird y  then an output i.e jump 
 
 
-Setup (as tested on MacOS)
----------------------------
 
-1. Install Python 3 from [here](https://www.python.org/download/releases/) (or use brew/apt/pyenv)
+config-feedforward.txt :
+this config tells 
+1)how many birds per generation i.e 30
+2) how many inputs to feed the neural network i.e 3
+3) how many output decision i.e 1
+4) activation function to use i.e tanh
 
-2. Run `make init` (this will install pip packages, use virtualenv or something similar if you don't want to install globally)
+![alt text](image.png)
 
-3. Run `make` to run the game. Run `DEBUG=True make` to see rects and coords
-
-4. Use <kbd>&uarr;</kbd> or <kbd>Space</kbd> key to play and <kbd>Esc</kbd> to close the game.
-
-5. Optionally run `make web` to run the game in the browser (`pygbag`).
-
-Notable forks
--------------
-- [FlapPyBlink Blink to control the bird](https://github.com/sero583/FlappyBlink)
-- [FlappyBird Fury Mode](https://github.com/Cc618/FlapPyBird)
-- [FlappyBird Model Predictive Control](https://github.com/philzook58/FlapPyBird-MPC)
-- [FlappyBird OpenFrameworks Port](https://github.com/TheLogicMaster/ofFlappyBird)
-- [FlappyBird On Quantum Computing](https://github.com/WingCode/QuFlapPyBird)
-
-Made something awesome from FlapPyBird? Add it to the list :)
+active the pthon 3.13 version
+py -3.13 -m venv .venv313
+ .\.venv313\Scripts\Activate.ps1
 
 
-Demo
-----------
+ to play 
+ python train_ai.py --play
 
-https://user-images.githubusercontent.com/2307626/130682424-9254b32d-efe0-406e-a6ea-3fb625a2df5e.mp4
+ to train 
+  python train_ai.py 

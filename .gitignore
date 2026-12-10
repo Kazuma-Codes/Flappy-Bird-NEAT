@@ -4,3 +4,8 @@ build
 *.egg-info
 .vscode
 .DS_Store
+
+.venv/
+.venv313/
+__pycache__/
+.mypy_cache/
