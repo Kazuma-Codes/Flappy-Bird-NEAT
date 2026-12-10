@@ -1,28 +1,59 @@
-source code
-https://github.com/sourabhv/FlapPyBird
+# Flappy Bird NEAT AI
 
-neural network
+An AI that learns to play Flappy Bird using the **NEAT (NeuroEvolution of Augmenting Topologies)** algorithm, built on top of [FlapPyBird](https://github.com/sourabhv/FlapPyBird).
 
-3 input top pipe,bottom pipe, bird y  then an output i.e jump 
+![NEAT Neural Network](image.png)
 
+## How It Works
 
+Each bird is controlled by a feedforward neural network evolved with `neat-python` (`config-feedforward.txt`):
 
-config-feedforward.txt :
-this config tells 
-1)how many birds per generation i.e 30
-2) how many inputs to feed the neural network i.e 3
-3) how many output decision i.e 1
-4) activation function to use i.e tanh
+- **Population:** 30 birds per generation
+- **Inputs (3):** Bird's Y position, distance to top pipe, distance to bottom pipe
+- **Output (1):** Jump decision
+- **Activation Function:** `tanh`
 
-![alt text](image.png)
+During training, birds that crash are eliminated, and the best-performing genomes are evolved across generations. The best trained model is saved to `best_bird.pkl`, and training progress is plotted in `fitness_chart.png`.
 
-active the pthon 3.13 version
-py -3.13 -m venv .venv313
- .\.venv313\Scripts\Activate.ps1
+![Fitness Chart](fitness_chart.png)
 
+## Setup
 
- to play 
- python train_ai.py --play
+1. **Create and activate a Python 3.13 virtual environment (PowerShell):**
+   ```powershell
+   py -3.13 -m venv .venv313
+   .\.venv313\Scripts\Activate.ps1
+   ```
 
- to train 
-  python train_ai.py 
+2. **Install dependencies:**
+   ```powershell
+   pip install pygame neat-python matplotlib
+   ```
+
+## Usage
+
+- **Train the AI:**
+  ```powershell
+  python train_ai.py
+  ```
+- **Watch the best trained AI play:**
+  ```powershell
+  python train_ai.py --play
+  ```
+- **Play the original game manually:**
+  ```powershell
+  python main.py
+  ```
+
+### Controls (AI Mode)
+- **Up / Down Arrow:** Adjust game speed (FPS)
+- **Esc:** Quit
+
+## Credits
+
+- **Original Game:** [sourabhv/FlapPyBird](https://github.com/sourabhv/FlapPyBird)
+- **NEAT AI Implementation:** [Kazuma-Codes](https://github.com/Kazuma-Codes) — [Flappy-Bird-NEAT](https://github.com/Kazuma-Codes/Flappy-Bird-NEAT)
+
+## License
+
+This project is licensed under the terms of the [LICENSE](LICENSE) file.

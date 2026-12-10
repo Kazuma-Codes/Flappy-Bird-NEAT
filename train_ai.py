@@ -367,9 +367,11 @@ if __name__ == "__main__":
         default="config-feedforward.txt",
         help="Path to NEAT config file",
     )
+    # the no of generations to run the training 
     parser.add_argument(
         "--generations",
         type=int,
+        # the no. of generations to run the training
         default=50,
         help="Number of generations to run",
     )
